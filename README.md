@@ -1,6 +1,6 @@
 # DogeOS execution specs
 
-This repository contains 130 versioned JSON fixtures for DogeOS EVM behavior.
+This repository contains 197 versioned JSON fixtures for DogeOS EVM behavior.
 Use them to compare an upgraded EVM with the behavior of the public
 [dogeos-revm tsuki-v0.13 baseline](https://github.com/DogeOS69/dogeos-revm/tree/516ff663b2fb2503dba8ef6b0d667f16334ac05a).
 The fixture manifest pins the baseline revision, both Cargo lockfile digests and
@@ -23,6 +23,7 @@ The check runner executes each case through the reference adapter and compares
 the entire result with the committed expectation. The Rust adapter calls
 DogeOS transaction execution for single transactions and transaction sequences.
 Dedicated fee vectors call the L1 fee function against seeded oracle storage.
+The Makefile builds the default adapter at `target/debug/dogeos-reference`.
 
 ## Compare another implementation
 
@@ -39,6 +40,7 @@ directory for review.
 - [Coverage matrix](COVERAGE.md)
 - [Fixture format and adapter protocol](docs/protocol.md)
 - [Upgrade and candidate review workflow](docs/upgrades.md)
+- [Review regression checks](docs/review-regressions.md)
 
 ## Scope
 

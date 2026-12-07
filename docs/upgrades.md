@@ -9,19 +9,23 @@ current and proposed EVM implementations through the same
 ## Check the baseline and proposed adapter
 
 Run these commands from the repository root on a POSIX system. The default
-runner uses `target/debug/dogeos-reference`. Use the toolchain pinned in
-`rust-toolchain.toml` and the dependency resolution in `Cargo.lock`.
+runner uses `target/debug/dogeos-reference`. The build target passes
+`--target-dir target` explicitly so Cargo writes the executable there even
+when `CARGO_TARGET_DIR` or Cargo configuration selects another directory.
+Use the toolchain pinned in `rust-toolchain.toml` and the dependency resolution
+in the working `Cargo.lock`.
 
 ```sh
-cargo build --locked --bin dogeos-reference
+make build
 python3 -m spec.runner check
 ```
 
 Build or wrap the proposed implementation as an executable that speaks v1.
 The runner starts adapters in a temporary directory, so use absolute paths
 for the executable and any repository files it needs. The example uses the
-built reference binary to demonstrate the external adapter interface.
-Substitute the absolute path to the proposed adapter for the upgrade check.
+built reference binary to demonstrate the external adapter interface. For a
+build in a different directory or profile, pass the absolute path to its
+executable as `--adapter`.
 
 ```sh
 adapter="$PWD/target/debug/dogeos-reference"
@@ -46,10 +50,10 @@ Pin the proposed `revm-scroll` Git revision in `Cargo.toml`. Align the direct
 `revm` and `alloy-evm` dependencies and their features with the proposed
 upstream version so types at the adapter boundary come from compatible
 crate versions. Review any required Rust toolchain change. Resolve the
-updated dependencies with `cargo build --bin dogeos-reference`, review
-`Cargo.lock`, then build with `--locked` and run the original suite. Keep
-the source fixture requests, expected results, and baseline provenance
-intact for this comparison.
+updated dependencies with `cargo build --target-dir target --bin dogeos-reference`.
+Review `Cargo.lock`, then run `make check` to build with `--locked` and run
+the original suite. Keep the source fixture requests, expected results, and
+baseline provenance intact for this comparison.
 
 Handle source compatibility in `src/reference.rs`. Changes to builder or
 trait APIs, imports, fork enum names, environment field types, transaction
@@ -73,7 +77,9 @@ git diff --no-index -- fixtures/cases candidates/proposed-evm/cases
 
 `record` runs the same requests, validates responses, and writes a separate
 suite under `candidates/proposed-evm/` after all selected invocations
-succeed. That name must be unused. Use `--filter` before `--adapter` for
+succeed. It sorts object keys recursively in each recorded `expected`
+result and preserves array order, source requests, and case order within
+each file. That name must be unused. Use `--filter` before `--adapter` for
 a focused capture. A diff exit status of 1 means the compared files differ.
 
 Review each changed result alongside the upstream and adapter source diff.
@@ -93,13 +99,15 @@ case counts, IDs, requests, and expected results before starting adapters.
 
 The baseline metadata records the upstream repository, tag, commit, and
 `upstream_lock_sha256` for that revision's `Cargo.lock`. The
-`adapter_lock_sha256` identifies this repository's `Cargo.lock` at baseline
-capture. Commit the dependency lockfile with a reviewed dependency upgrade.
-The baseline lockfile hash is historical provenance and the runner does
-not compare it with the working lockfile during `check`.
+`adapter_lock_sha256` identifies the adapter's lockfile at baseline capture.
+`make verify` checks that hash against the archived
+[adapter.Cargo.lock](../fixtures/provenance/adapter.Cargo.lock). Commit the
+updated working `Cargo.lock` with a reviewed dependency upgrade. The archived
+lockfile and baseline manifest hashes identify the original capture.
 
 Candidate manifests carry forward the source suite's baseline provenance
-and hash the newly captured case files. The candidate's `capture.json`
+and hash the newly captured case files. An independent suite needs its own
+manifest and case files to run a check. The candidate's `capture.json`
 records the source manifest hash, filter, and whether the adapter was
 built-in or external. For a built-in capture it records the SHA-256 of the
 working `Cargo.lock` and for an external capture that field is null. Record

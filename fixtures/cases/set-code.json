@@ -486,6 +486,168 @@
         },
         "status": "success"
       }
+    },
+    {
+      "id": "set-code.euclid-existing-authority-refund-cap",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000b005": {
+              "balance": "1",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 0,
+          "intrinsic": 46000,
+          "refund": 9200,
+          "spent": 46000,
+          "used": 36800
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000b005": {
+            "balance": "1",
+            "code": "0xef0100000000000000000000000000000000000000b006",
+            "nonce": 1,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "set-code.feynman-floor-overrides-authorization-refund",
+      "request": {
+        "version": 1,
+        "fork": "feynman",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000b005": {
+              "balance": "1",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 61000,
+          "intrinsic": 62000,
+          "refund": 0,
+          "spent": 62000,
+          "used": 61000
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000b005": {
+            "balance": "1",
+            "code": "0xef0100000000000000000000000000000000000000b006",
+            "nonce": 1,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
     }
   ]
 }

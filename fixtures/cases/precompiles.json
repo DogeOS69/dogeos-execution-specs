@@ -1830,6 +1830,860 @@
         },
         "status": "halt"
       }
+    },
+    {
+      "id": "precompiles.blake2f-disabled-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000009",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 23130,
+          "intrinsic": 21852,
+          "refund": 0,
+          "spent": 1000000,
+          "used": 1000000
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_error",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
+    },
+    {
+      "id": "precompiles.bn254-pairing-five-feynman-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000008",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 30600,
+          "intrinsic": 24840,
+          "refund": 0,
+          "spent": 239840,
+          "used": 239840
+        },
+        "logs": [],
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.bn254-pairing-malformed-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000008",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 22910,
+          "intrinsic": 21764,
+          "refund": 0,
+          "spent": 1000000,
+          "used": 1000000
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_error",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
+    },
+    {
+      "id": "precompiles.modexp-galileo-eip7823-limit-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000005",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x000000000000000000000000000000000000000000000000000000000000040100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001030507",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 22200,
+          "intrinsic": 21480,
+          "refund": 0,
+          "spent": 1000000,
+          "used": 1000000
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_error",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
+    },
+    {
+      "id": "precompiles.modexp-galileo-expanded-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000005",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000021000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000030507",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 22490,
+          "intrinsic": 21596,
+          "refund": 0,
+          "spent": 22096,
+          "used": 22490
+        },
+        "logs": [],
+        "output": "0x05",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.p256-galileo-new-price-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000100",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 30088,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000016b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 26470,
+          "intrinsic": 23188,
+          "refund": 0,
+          "spent": 30088,
+          "used": 30088
+        },
+        "logs": [],
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.p256-invalid-signature-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000100",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x00000000000000000000000000000000000000000000000000000000000000026b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2966b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2976b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 26470,
+          "intrinsic": 23188,
+          "refund": 0,
+          "spent": 30088,
+          "used": 30088
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-0-bytes-exact-gas-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 21600,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 21000,
+          "intrinsic": 21000,
+          "refund": 0,
+          "spent": 21600,
+          "used": 21600
+        },
+        "logs": [],
+        "output": "0x0000000000000000000000009c1185a5c5e9fc54612808977ee8f548b2258d31",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-0-bytes-gas-short-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 21599,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 21000,
+          "intrinsic": 21000,
+          "refund": 0,
+          "spent": 21599,
+          "used": 21599
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_out_of_gas",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-1-bytes-exact-gas-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 21736,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x01",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 21040,
+          "intrinsic": 21016,
+          "refund": 0,
+          "spent": 21736,
+          "used": 21736
+        },
+        "logs": [],
+        "output": "0x000000000000000000000000f291ba5015df348c80853fa5bb0f7946f5c9e1b3",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-1-bytes-gas-short-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 21735,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x01",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 21040,
+          "intrinsic": 21016,
+          "refund": 0,
+          "spent": 21735,
+          "used": 21735
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_out_of_gas",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-32-bytes-exact-gas-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 22196,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d000000",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 22190,
+          "intrinsic": 21476,
+          "refund": 0,
+          "spent": 22196,
+          "used": 22196
+        },
+        "logs": [],
+        "output": "0x000000000000000000000000ceabd92651ba5d8b6b26f4723e5eb1d8410e9904",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-32-bytes-gas-short-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 22195,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d000000",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 22190,
+          "intrinsic": 21476,
+          "refund": 0,
+          "spent": 22195,
+          "used": 22195
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_out_of_gas",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
+    },
+    {
+      "id": "precompiles.ripemd-33-bytes-over-limit-tsuki-v2",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x0000000000000000000000000000000000000003",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 1000000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2021",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 22320,
+          "intrinsic": 21528,
+          "refund": 0,
+          "spent": 1000000,
+          "used": 1000000
+        },
+        "logs": [],
+        "output": null,
+        "reason": "precompile_error",
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "halt"
+      }
     }
   ]
 }

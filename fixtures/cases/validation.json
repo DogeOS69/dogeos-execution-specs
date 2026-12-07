@@ -1,0 +1,529 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "validation.caller-code",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 0,
+              "code": "0x00",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "caller_has_code",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x00",
+            "nonce": 0,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "validation.chain-id",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 43,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "invalid_chain_id",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x",
+            "nonce": 0,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "validation.missing-rlp",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": null,
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "missing_rlp",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x",
+            "nonce": 0,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "validation.nonce-high",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 1,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {
+          "state": 0,
+          "tx": 1
+        },
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "nonce_too_high",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x",
+            "nonce": 0,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "validation.nonce-low",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 1,
+              "code": "0x",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {
+          "state": 1,
+          "tx": 0
+        },
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "nonce_too_low",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "validation.prevrandao",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": null
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "missing_prevrandao",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x",
+            "nonce": 0,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    },
+    {
+      "id": "validation.underpriced",
+      "request": {
+        "version": 1,
+        "fork": "tsuki",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 1,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000dead": {
+              "balance": "100",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            },
+            "0x000000000000000000000000000000000000b001": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f52606360205fa160205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "7",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "gas_price_below_base_fee",
+        "state": {
+          "0x000000000000000000000000000000000000b001": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f52606360205fa160205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "100",
+            "code": "0x",
+            "nonce": 0,
+            "storage": {}
+          }
+        },
+        "status": "error"
+      }
+    }
+  ]
+}

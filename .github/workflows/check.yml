@@ -27,8 +27,12 @@ jobs:
         run: make fmt
       - name: Rust lint
         run: make clippy
-      - name: Locked Rust build
-        run: make build
+      - name: Locked Rust build with Cargo target override
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/external-cargo-target
+        run: |
+          make build
+          test -x ./target/debug/dogeos-reference
       - name: Locked Rust tests
         run: cargo test --locked
       - name: Python runner and independent fixture assertions

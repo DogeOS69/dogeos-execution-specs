@@ -1,28 +1,42 @@
 # Fixture coverage
 
-The 130 cases span all nine forks from Shanghai through TsukiV2. Each case
-names a fork explicitly. The transaction entry point handles 110 single
-transactions and two two-transaction sequences. Eighteen fixtures exercise
+The 197 cases span all nine forks from Shanghai through TsukiV2. Each case
+names a fork explicitly. The transaction entry point handles 171 single
+transactions and four two-transaction sequences. Twenty-two fixtures exercise
 the fee formula directly.
 
 | Case ID prefix | Cases | Behavior pinned |
 | --- | ---: | --- |
-| `precompiles.` | 30 | RIPEMD-160 disabled before Tsuki, 0/1/32 bytes at exact gas and one below, 33-byte length rejection. SHA-256 Bernoulli activation and gas. ECRECOVER valid and invalid recovery ID, identity, MODEXP 32/33 and Galileo 1025-byte rejection, BN254 add/mul and pairing length and shape, disabled BLAKE2F, and P256VERIFY activation, pricing and invalid signature. |
-| `transfer.` | 14 | 0xfd absent before Tsuki. Authorized CALL with 96 bytes and 9000 gas, unauthorized CALL, STATICCALL, DELEGATECALL and CALLCODE. 95/97 bytes and 8999 gas. Insufficient funds, receiver overflow with unchanged source, self-transfer at maximum balance, zero value and outer revert. |
-| `l1-fee.` | 18 | Bernoulli, Curie, Feynman and Galileo formulas. Threshold comparison, zero penalty factor, integer rounding, missing or invalid compression inputs, u64/u96 clamps below/at/above and a Tsuki fee above u64. |
-| `fee-transactions.` | 5 | Effective gas price plus L1 fee paid to the beneficiary. Paired Tsuki acceptance and TsukiV2 rejection at the old balance boundary, plus exact and one-short combined balance. |
-| `l1-message.` | 7 | Fees, nonce validation, refunds, charged floor and cap exemptions. Nonce still increments. Block gas and floor gas limit validation still apply. Insufficient balance is rejected before Euclid and included as a halt at Euclid. |
-| `gas-cap.` | 6 | EIP-7825 cap minus one, exact cap and cap plus one at Galileo and Tsuki. |
-| `opcodes.` | 29 | SELFDESTRUCT disabled, DIFFICULTY zero. Curie gates BASEFEE, TLOAD, TSTORE and MCOPY. Galileo gates CLZ. BLOCKHASH synthetic hash before Feynman, history storage afterward, 256/257 window, current/future and ring wrap, Tsuki's fixed 20 gas, TsukiV2's 2120/120 cold/warm pricing, access lists, account warmth independence and successful versus reverting child frames. |
+| `precompiles.` | 44 | RIPEMD-160 disabled before Tsuki and active in Tsuki and TsukiV2. Exact and one-short gas for 0/1/32 bytes, with 33-byte rejection. Bernoulli SHA-256 activation and gas, ECRECOVER, identity, MODEXP limits, BN254 add/mul and pairing length and shape, disabled BLAKE2F, and P256VERIFY activation, pricing and invalid signature. |
+| `transfer.` | 37 | 0xfd absent at Galileo. Tsuki and TsukiV2 cover caller and call mode, 95/96/97 bytes and 8999/9000 gas, insufficient funds, receiver overflow, self-transfer at maximum balance, zero value and outer revert. At 12000 forwarded gas, success and balance failures spend 9000, unauthorized CALL spends 12000, and a successful CALL produces empty returndata. |
+| `l1-fee.` | 22 | Bernoulli, Curie, Feynman and Galileo formulas. Threshold comparison, zero penalty factor, rounding, missing or invalid compression inputs, u64/u96 clamps below/at/above and fees above u64 at Tsuki and TsukiV2. |
+| `fee-transactions.` | 9 | Effective gas price and L1 fee paid to the beneficiary. Galileo and Tsuki exact and one-short balance after gas prepayment. Tsuki acceptance and TsukiV2 rejection at the old balance boundary, plus exact and one-short combined balance at TsukiV2. |
+| `l1-message.` | 12 | Fee, nonce validation, refund, charged floor and cap exemptions. Nonce still increments. Block gas and floor gas limit validation apply. Insufficient balance is rejected before Euclid and included as a halt at Euclid. |
+| `gas-cap.` | 9 | EIP-7825 cap minus one, exact cap and cap plus one at Galileo, Tsuki and TsukiV2. |
+| `opcodes.` | 32 | SELFDESTRUCT disabled, DIFFICULTY zero. Curie gates BASEFEE, TLOAD, TSTORE and MCOPY. Galileo gates CLZ. BLOCKHASH synthetic hash before Feynman, history storage afterward, 256/257 window, current/future and ring wrap, Tsuki's fixed 20 gas, TsukiV2's 2120/120 cold/warm pricing, access lists, account warmth independence and successful versus reverting child frames. |
 | `calldata-floor.` | 3 | EIP-7623 activation, charged floor and validation at Feynman. |
-| `set-code.` | 7 | EIP-7702 activation at Euclid, empty list and intrinsic gas rejection, new and existing authorities, refund, delegated execution and stale nonce. Inputs carry recovered authorities. |
+| `set-code.` | 9 | EIP-7702 activation at Euclid, empty list and intrinsic gas rejection, new and existing authorities, one-fifth refund cap, calldata floor overriding the refund, delegated execution and stale nonce. Inputs carry recovered authorities. |
 | `state.` | 9 | Storage, logs, value and nonce on success and revert. Contract creation and rollback. Transient storage across successful and reverting nested calls. EXTCODEHASH for explicit empty, absent and funded code-free accounts, with post-state existence and touched-empty deletion. |
-| `sequences.` | 2 | Update the L1 oracle in one transaction and price the next from the updated storage. Write and read transient storage in the first transaction, then read zero in the second. |
+| `sequences.` | 4 | An oracle update reprices the next transaction. Transient storage clears before the next transaction. A transaction rejected for L1-fee insufficiency leaves its nonce and balance available for the next transaction in Galileo and Tsuki. |
+| `validation.` | 7 | Normalized errors and unchanged state for underpriced legacy gas, wrong chain ID, caller with code, high and low nonces, missing prevrandao and missing RLP. |
 
 [Independent fixture assertions](tests/test_golden_properties.py) derive
 hash outputs, gas, fees, refunds, transfer balances and sequence results from
 the inputs and protocol constants. The full fixture comparison also checks
 all committed logs and normalized post-state.
+
+## Inherited rules covered at TsukiV2
+
+| Rule | Earlier fixtures | TsukiV2 fixtures |
+| --- | --- | --- |
+| RIPEMD-160 | Galileo disabled, Tsuki enabled | Exact and one-short gas for 0/1/32 bytes, 33-byte rejection |
+| Native transfer | Galileo absent, Tsuki active | All 18 Tsuki cases, including exact and excess gas, caller restrictions, balance checks, returndata and rollback |
+| L1 fee width | Galileo u64, Tsuki u96 | One below, at and one above the u96 clamp, plus fee above u64 |
+| Transaction gas cap | Galileo accepts cap plus one, Tsuki rejects it | Cap minus one, exact cap and cap plus one |
+| Other precompiles | Feynman pairing limit, Galileo MODEXP and P256VERIFY, Tsuki BLAKE2F rejection | Five-pair and malformed pairing inputs, MODEXP expansion and limit, updated P256VERIFY price and invalid signature, BLAKE2F rejection |
+| L1 messages | Feynman floor handling, Tsuki fee, nonce, cap and refund exemptions | Those exemptions and both block gas and floor gas limit checks |
+| Opcode rules | Galileo CLZ, Tsuki DIFFICULTY zero | CLZ for nonzero and zero inputs, DIFFICULTY zero, SELFDESTRUCT disabled |
+| BLOCKHASH | Feynman history storage, Tsuki fixed gas | History lookup and the TsukiV2 cold/warm pricing rules |
 
 ## Public baseline references
 

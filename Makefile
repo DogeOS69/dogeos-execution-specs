@@ -9,7 +9,7 @@ check: build
 	$(PYTHON) -m spec.runner check
 
 test:
-	cargo test --locked
+	cargo test --locked --target-dir target
 	$(PYTHON) -m unittest discover -s tests
 
 fmt:

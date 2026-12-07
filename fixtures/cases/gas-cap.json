@@ -356,6 +356,179 @@
         "state": {},
         "status": "error"
       }
+    },
+    {
+      "id": "gas-cap.tsuki-v2-exact",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 16777216,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 21000,
+          "intrinsic": 21000,
+          "refund": 0,
+          "spent": 21000,
+          "used": 21000
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "gas-cap.tsuki-v2-minus-one",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 16777215,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 21000,
+          "intrinsic": 21000,
+          "refund": 0,
+          "spent": 21000,
+          "used": 21000
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "gas-cap.tsuki-v2-plus-one",
+      "request": {
+        "version": 1,
+        "fork": "tsukiV2",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "legacy",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 16777217,
+            "gas_price": "0",
+            "priority_fee": null,
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {
+          "cap": 16777216,
+          "gas_limit": 16777217
+        },
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "tx_gas_cap",
+        "state": {},
+        "status": "error"
+      }
     }
   ]
 }

@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from textwrap import dedent
 import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -54,6 +55,19 @@ class RunnerTests(unittest.TestCase):
             f"assert json.load(sys.stdin) == json.loads({request!r})\n"
             f"print({response!r})",
         )
+
+    def reference_wrapper(self, *, rewrite_request="", rewrite_response=""):
+        self.assertTrue(runner.REFERENCE.is_file(), "run make build before the adapter tests")
+        source = (
+            "import json, subprocess, sys\n"
+            "request = json.load(sys.stdin)\n"
+            + dedent(rewrite_request)
+            + "response = json.loads(subprocess.check_output(\n"
+            "    [sys.argv[1]], input=json.dumps(request).encode()))\n"
+            + dedent(rewrite_response)
+            + "print(json.dumps(response))\n"
+        )
+        return "--adapter", sys.executable, "-c", source, str(runner.REFERENCE)
 
     def test_input_only_and_external_adapter(self):
         self.write_suite(self.case)
@@ -177,6 +191,81 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(capture["source_manifest_sha256"], runner.digest(source))
         self.assertEqual((self.suite / "manifest.json").read_bytes(), source)
         self.assertEqual((self.suite / "cases/test.json").read_bytes(), golden)
+
+    def test_record_canonicalizes_results_from_adapters_with_opposite_key_order(self):
+        _, _, cases = runner.load_suite(runner.DEFAULT_SUITE)
+        sequence = cases["sequences.oracle-update-reprices-next-transaction"][1]
+        self.write_suite(sequence, self.case)
+        case_file = "cases/test.json"
+        original = (self.suite / case_file).read_bytes()
+        candidates = self.root / "candidates"
+        reverse_adapter = self.reference_wrapper(rewrite_response="""\
+            def reverse_objects(value):
+                if isinstance(value, dict):
+                    return {key: reverse_objects(value[key]) for key in reversed(value)}
+                if isinstance(value, list):
+                    return [reverse_objects(item) for item in value]
+                return value
+
+            original = response["result"]
+            response["result"] = reverse_objects(original)
+            assert json.dumps(original) != json.dumps(response["result"])
+        """)
+        with patch.object(runner, "CANDIDATES", candidates):
+            self.assertEqual(self.cli("record", "baseline", "--suite", str(self.suite),
+                                      "--adapter", str(runner.REFERENCE)), (0, ""))
+            self.assertEqual(self.cli("record", "reversed", "--suite", str(self.suite),
+                                      *reverse_adapter), (0, ""))
+
+        baseline = candidates / "baseline"
+        reversed_candidate = candidates / "reversed"
+        self.assertEqual((reversed_candidate / case_file).read_bytes(),
+                         (baseline / case_file).read_bytes())
+        self.assertEqual((reversed_candidate / "manifest.json").read_bytes(),
+                         (baseline / "manifest.json").read_bytes())
+        self.assertEqual((self.suite / case_file).read_bytes(), original)
+        _, _, recorded = runner.load_suite(reversed_candidate)
+        self.assertEqual(list(recorded), [sequence["id"], self.case["id"]])
+        for case in (sequence, self.case):
+            captured = recorded[case["id"]][1]
+            self.assertEqual(captured, case)
+            self.assertEqual(json.dumps(captured["request"]), json.dumps(case["request"]))
+            self.assertEqual(json.dumps(captured["expected"]),
+                             json.dumps(case["expected"], sort_keys=True))
+
+    def assert_mutant_rejected(self, filter_pattern, failing_cases, rewrite):
+        self.assertEqual(self.cli("check", "--filter", filter_pattern), (0, ""))
+        code, error = self.cli("check", "--filter", filter_pattern,
+                               *self.reference_wrapper(rewrite_request=rewrite))
+        self.assertEqual(code, 1)
+        failures = [line for line in error.splitlines() if line.startswith("FAIL ")]
+        self.assertEqual(len(failures), len(failing_cases), error)
+        for case_id in failing_cases:
+            self.assertIn(f"FAIL {case_id}: $.", error)
+
+    def test_check_rejects_tsuki_v2_adapter_without_ripemd(self):
+        failing_cases = [
+            f"precompiles.ripemd-{size}-bytes-{boundary}-tsuki-v2"
+            for size in (0, 1, 32) for boundary in ("exact-gas", "gas-short")
+        ]
+        self.assert_mutant_rejected("precompiles.ripemd-*-tsuki-v2", failing_cases, """\
+            if (request["fork"] == "tsukiV2" and request["kind"] == "transaction"
+                    and request["input"]["tx"]["to"] == "0x" + "00" * 19 + "03"):
+                request["fork"] = "galileo"
+        """)
+
+    def test_check_rejects_adapter_bypassing_nonce_validation(self):
+        self.assert_mutant_rejected("validation.nonce-*",
+                                    ("validation.nonce-high", "validation.nonce-low"), """\
+            data = request["input"]
+            tx = data["tx"]
+            tx["nonce"] = data["pre_state"][tx["caller"]]["nonce"]
+        """)
+
+    def test_check_rejects_adapter_bypassing_base_fee_validation(self):
+        self.assert_mutant_rejected("validation.underpriced", ("validation.underpriced",), """\
+            request["input"]["block"]["base_fee"] = 0
+        """)
 
     def test_sequence_rejects_missing_steps(self):
         _, _, cases = runner.load_suite(runner.DEFAULT_SUITE)

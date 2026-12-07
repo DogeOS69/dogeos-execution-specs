@@ -166,6 +166,14 @@ def write_json(path, obj):
     return digest(raw)
 
 
+def canonical_result(value):
+    if isinstance(value, dict):
+        return {key: canonical_result(value[key]) for key in sorted(value)}
+    if isinstance(value, list):
+        return [canonical_result(item) for item in value]
+    return value
+
+
 def write_suite(destination, provenance, groups):
     """Write a suite into an already reserved, empty directory."""
     (destination / "cases").mkdir()
@@ -207,7 +215,7 @@ def run(args):
                 if diff is not None:
                     raise SpecError(diff)
             else:
-                groups[path].append({**case, "expected": actual})
+                groups[path].append({**case, "expected": canonical_result(actual)})
         except (SpecError, OSError) as error:
             print(f"FAIL {case_id}: {error}", file=sys.stderr)
             failures += 1
