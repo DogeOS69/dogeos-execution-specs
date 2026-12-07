@@ -233,15 +233,18 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(json.dumps(captured["expected"]),
                              json.dumps(case["expected"], sort_keys=True))
 
-    def assert_mutant_rejected(self, filter_pattern, failing_cases, rewrite):
+    def assert_mutant_rejected(self, filter_pattern, failing_cases, rewrite="", *,
+                               rewrite_response=""):
         self.assertEqual(self.cli("check", "--filter", filter_pattern), (0, ""))
         code, error = self.cli("check", "--filter", filter_pattern,
-                               *self.reference_wrapper(rewrite_request=rewrite))
+                               *self.reference_wrapper(rewrite_request=rewrite,
+                                                       rewrite_response=rewrite_response))
         self.assertEqual(code, 1)
         failures = [line for line in error.splitlines() if line.startswith("FAIL ")]
         self.assertEqual(len(failures), len(failing_cases), error)
         for case_id in failing_cases:
             self.assertIn(f"FAIL {case_id}: $.", error)
+        return error
 
     def test_check_rejects_tsuki_v2_adapter_without_ripemd(self):
         failing_cases = [
@@ -285,6 +288,82 @@ class RunnerTests(unittest.TestCase):
                 for case_id in overflow_cases:
                     _, case = self.cases[case_id]
                     address = case["request"]["input"]["tx"][address_field]
+                    self.assertIn(f"FAIL {case_id}: $.state.{address}.balance: expected ", error)
+
+    def test_check_rejects_adapter_refunding_value_on_call_overflow(self):
+        failing = [f"value-call.overflow-{fork}" for fork in ("galileo", "tsuki", "tsuki-v2")]
+        error = self.assert_mutant_rejected("value-call.overflow-*", failing, rewrite_response="""\
+            tx = request["input"]["tx"]
+            result = response["result"]
+            if result["status"] == "success":
+                code = result["state"][tx["to"]]["code"]
+                value = int(code[len("0x5f5f5f5f60"):len("0x5f5f5f5f60") + 2], 16)
+                caller = result["state"][tx["to"]]
+                caller["balance"] = str(int(caller["balance"]) + value)
+        """)
+        for case_id in failing:
+            address = self.cases[case_id][1]["request"]["input"]["tx"]["to"]
+            self.assertIn(f"FAIL {case_id}: $.state.{address}.balance: expected ", error)
+
+    def test_check_rejects_adapter_refunding_child_gas_on_call_overflow(self):
+        failing = [f"value-call.{variant}-{fork}"
+                   for variant in ("overflow", "overflow-revert")
+                   for fork in ("galileo", "tsuki", "tsuki-v2")]
+        error = self.assert_mutant_rejected("value-call.overflow-*", failing, rewrite_response="""\
+            data = request["input"]
+            result = response["result"]
+            # Pretend the child overflow returns all gas like a REVERT.
+            returned_gas = 12000 + 2300
+            for field in ("spent", "used"):
+                result["gas"][field] -= returned_gas
+            payer = result["state"][data["tx"]["caller"]]
+            beneficiary = result["state"][data["block"]["beneficiary"]]
+            payer["balance"] = str(int(payer["balance"]) + returned_gas)
+            beneficiary["balance"] = str(int(beneficiary["balance"]) - returned_gas)
+        """)
+        for case_id in failing:
+            self.assertIn(f"FAIL {case_id}: $.gas.spent: expected ", error)
+
+    def test_check_rejects_adapter_debiting_value_on_create_overflow(self):
+        failing = [f"value-create.opcode-overflow-{fork}"
+                   for fork in ("galileo", "tsuki", "tsuki-v2")]
+        error = self.assert_mutant_rejected("value-create.opcode-overflow-*", failing,
+                                            rewrite_response="""\
+            result = response["result"]
+            if result["status"] == "success":
+                creator = result["state"][request["input"]["tx"]["to"]]
+                creator["balance"] = str(int(creator["balance"]) - 7)
+        """)
+        for case_id in failing:
+            address = self.cases[case_id][1]["request"]["input"]["tx"]["to"]
+            self.assertIn(f"FAIL {case_id}: $.state.{address}.balance: expected ", error)
+
+    def test_check_rejects_adapter_preserving_created_code_and_nonce_after_revert(self):
+        failing = [f"value-create.opcode-exact-revert-{fork}"
+                   for fork in ("galileo", "tsuki", "tsuki-v2")]
+        error = self.assert_mutant_rejected("value-create.opcode-exact-revert-*", failing,
+                                            rewrite_response="""\
+            result = response["result"]
+            target = "0x" + result["output"][-40:]
+            result["state"][target].update(nonce=1, code="0x00")
+        """)
+        for case_id in failing:
+            address = "0x" + self.cases[case_id][1]["expected"]["output"][-40:]
+            self.assertIn(f"FAIL {case_id}: $.state.{address}.code: expected ", error)
+
+    def test_check_rejects_adapter_wrapping_or_saturating_beneficiary_balance(self):
+        failing = [f"beneficiary.{variant}-overflow-{fork}"
+                   for variant in ("gas", "mixed", "revert")
+                   for fork in ("galileo", "tsuki", "tsuki-v2")]
+        for balance in (0, 2**256 - 1):
+            with self.subTest(balance=balance):
+                error = self.assert_mutant_rejected(
+                    "beneficiary.*-overflow-*", failing, rewrite_response=f"""\
+                    beneficiary = request["input"]["block"]["beneficiary"]
+                    response["result"]["state"][beneficiary]["balance"] = {str(balance)!r}
+                """)
+                for case_id in failing:
+                    address = self.cases[case_id][1]["request"]["input"]["block"]["beneficiary"]
                     self.assertIn(f"FAIL {case_id}: $.state.{address}.balance: expected ", error)
 
     def test_check_rejects_adapter_bypassing_nonce_validation(self):

@@ -64,3 +64,28 @@ fn rejects_expected_in_direct_protocol() {
     request["expected"] = json!({});
     assert!(!invoke(&request).status.success());
 }
+
+#[test]
+fn value_create_fixtures_seed_the_address_derived_from_pre_state_nonce() {
+    use revm::primitives::Address;
+
+    let group: Value =
+        serde_json::from_str(include_str!("../fixtures/cases/value-create.json")).unwrap();
+    for case in group["cases"].as_array().unwrap() {
+        let input = &case["request"]["input"];
+        let state = input["pre_state"].as_object().unwrap();
+        let caller = input["tx"]["caller"].as_str().unwrap();
+        let wrapper = input["tx"]["to"].as_str();
+        let beneficiary = input["block"]["beneficiary"].as_str().unwrap();
+        let creator = wrapper.unwrap_or(caller);
+        let nonce = state[creator]["nonce"].as_u64().unwrap();
+        let derived = creator.parse::<Address>().unwrap().create(nonce);
+        let seeded: Vec<_> = state
+            .keys()
+            .filter(|address| **address != caller && **address != beneficiary)
+            .filter(|address| Some(address.as_str()) != wrapper)
+            .collect();
+
+        assert_eq!(seeded, vec![&format!("{derived:#x}")], "{}", case["id"]);
+    }
+}

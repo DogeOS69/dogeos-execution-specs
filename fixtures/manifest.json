@@ -10,6 +10,11 @@
   },
   "files": [
     {
+      "path": "cases/beneficiary.json",
+      "sha256": "104bb24a8126ee9a2c7b72c8830e4ca8f62ec3f8c8bd8bef8784fb9fc1b8fbec",
+      "cases": 27
+    },
+    {
       "path": "cases/calldata-floor.json",
       "sha256": "033a320aed0e7eefb475586d57774eb3c1190e382f438d77781cf88291c1360e",
       "cases": 3
@@ -73,6 +78,16 @@
       "path": "cases/validation.json",
       "sha256": "9158bba1271ce315d10301715710eb2d99120f6a5aa94195da863289787e9fab",
       "cases": 7
+    },
+    {
+      "path": "cases/value-call.json",
+      "sha256": "7a2765e152b15384d0a515513cc05cc1bd0df85a18f66d7c2409b01084d586c1",
+      "cases": 15
+    },
+    {
+      "path": "cases/value-create.json",
+      "sha256": "0e3fc45afa819a0df109b75313f5e9bf95e481f1a985522e8aad1ad650a8ea3a",
+      "cases": 24
     }
   ]
 }

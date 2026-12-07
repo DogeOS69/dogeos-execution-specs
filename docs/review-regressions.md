@@ -13,4 +13,7 @@ Run `make verify` to check the full fixture suite and the regressions below.
 | Cargo build directory | CI sets `CARGO_TARGET_DIR` during `make build` and checks that the default runner's executable exists at the explicit target path. |
 | Refund cap and floor | An existing EIP-7702 authority triggers the one-fifth cap at Euclid. At Feynman the calldata floor wins over spent gas minus the capped refund. Both results have independent gas and delegation-state assertions. |
 | Candidate object order | Recording through the reference and a wrapper with recursively reversed result keys produces equal case bytes and manifest hashes. Requests and ordered sequence steps are preserved. |
+| CALL value overflow | A reference wrapper that refunds the value on outer success fails on the wrapper balance. Returning child gas on overflow fails on spent gas with either outer outcome. |
+| CREATE value overflow | Charging value to the creator on an overflowing CREATE fails on creator balance. Keeping the deployed code and nonce after outer REVERT fails on target state. |
+| Beneficiary reward overflow | Reference wrappers that wrap or saturate beneficiary balance fail on gas-only, mixed-fee and execution REVERT vectors across all three forks. |
 | Normalized validation errors | The `validation.*` fixtures check reason, error data and unchanged state. Reference wrappers that bypass nonce and base-fee checks produce mismatches. |
