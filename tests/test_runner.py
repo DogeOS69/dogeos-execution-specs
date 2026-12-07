@@ -19,8 +19,8 @@ from spec import protocol, runner
 class RunnerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest, _, cases = runner.load_suite(runner.DEFAULT_SUITE)
-        _, cls.case = cases["state.storage-log-success"]
+        cls.manifest, _, cls.cases = runner.load_suite(runner.DEFAULT_SUITE)
+        _, cls.case = cls.cases["state.storage-log-success"]
 
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -253,6 +253,39 @@ class RunnerTests(unittest.TestCase):
                     and request["input"]["tx"]["to"] == "0x" + "00" * 19 + "03"):
                 request["fork"] = "galileo"
         """)
+
+    def test_check_rejects_adapter_changing_eth_transfer_overflow_balances(self):
+        filter_pattern = "eth-transfer.*"
+        self.assertEqual(self.cli("check", "--filter", filter_pattern), (0, ""))
+        overflow_cases = [
+            f"eth-transfer.receiver-overflow-by-one-{fork}"
+            for fork in ("galileo", "tsuki", "tsuki-v2")
+        ]
+        for mutation, address_field, balance in (
+            ("wrap receiver", "to", "total % (maximum + 1)"),
+            ("saturate receiver", "to", "maximum"),
+            ("refund sender value", "caller", 'int(state[caller]["balance"]) + value'),
+        ):
+            with self.subTest(mutation=mutation):
+                adapter = self.reference_wrapper(rewrite_response=f"""\
+                    data = request["input"]
+                    tx = data["tx"]
+                    caller, receiver = tx["caller"], tx["to"]
+                    value = int(tx["value"])
+                    total = int(data["pre_state"][receiver]["balance"]) + value
+                    maximum = 2**256 - 1
+                    if caller != receiver and total > maximum:
+                        state = response["result"]["state"]
+                        state[tx[{address_field!r}]]["balance"] = str({balance})
+                """)
+                code, error = self.cli("check", "--filter", filter_pattern, *adapter)
+                self.assertEqual(code, 1, error)
+                failures = [line for line in error.splitlines() if line.startswith("FAIL ")]
+                self.assertEqual(len(failures), len(overflow_cases), error)
+                for case_id in overflow_cases:
+                    _, case = self.cases[case_id]
+                    address = case["request"]["input"]["tx"][address_field]
+                    self.assertIn(f"FAIL {case_id}: $.state.{address}.balance: expected ", error)
 
     def test_check_rejects_adapter_bypassing_nonce_validation(self):
         self.assert_mutant_rejected("validation.nonce-*",

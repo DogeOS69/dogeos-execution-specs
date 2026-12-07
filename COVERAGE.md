@@ -1,7 +1,7 @@
 # Fixture coverage
 
-The 197 cases span all nine forks from Shanghai through TsukiV2. Each case
-names a fork explicitly. The transaction entry point handles 171 single
+The 212 cases span all nine forks from Shanghai through TsukiV2. Each case
+names a fork explicitly. The transaction entry point handles 186 single
 transactions and four two-transaction sequences. Twenty-two fixtures exercise
 the fee formula directly.
 
@@ -9,6 +9,7 @@ the fee formula directly.
 | --- | ---: | --- |
 | `precompiles.` | 44 | RIPEMD-160 disabled before Tsuki and active in Tsuki and TsukiV2. Exact and one-short gas for 0/1/32 bytes, with 33-byte rejection. Bernoulli SHA-256 activation and gas, ECRECOVER, identity, MODEXP limits, BN254 add/mul and pairing length and shape, disabled BLAKE2F, and P256VERIFY activation, pricing and invalid signature. |
 | `transfer.` | 37 | 0xfd absent at Galileo. Tsuki and TsukiV2 cover caller and call mode, 95/96/97 bytes and 8999/9000 gas, insufficient funds, receiver overflow, self-transfer at maximum balance, zero value and outer revert. At 12000 forwarded gas, success and balance failures spend 9000, unauthorized CALL spends 12000, and a successful CALL produces empty returndata. |
+| `eth-transfer.` | 15 | Top-level ETH transfers to code-free accounts at Galileo, Tsuki and TsukiV2. Receiver addition lands one below or exactly at the `uint256` maximum, or overflows by one. Also covers zero value to a receiver at maximum balance and self-transfer at maximum balance. |
 | `l1-fee.` | 22 | Bernoulli, Curie, Feynman and Galileo formulas. Threshold comparison, zero penalty factor, rounding, missing or invalid compression inputs, u64/u96 clamps below/at/above and fees above u64 at Tsuki and TsukiV2. |
 | `fee-transactions.` | 9 | Effective gas price and L1 fee paid to the beneficiary. Galileo and Tsuki exact and one-short balance after gas prepayment. Tsuki acceptance and TsukiV2 rejection at the old balance boundary, plus exact and one-short combined balance at TsukiV2. |
 | `l1-message.` | 12 | Fee, nonce validation, refund, charged floor and cap exemptions. Nonce still increments. Block gas and floor gas limit validation apply. Insufficient balance is rejected before Euclid and included as a halt at Euclid. |
@@ -25,12 +26,29 @@ hash outputs, gas, fees, refunds, transfer balances and sequence results from
 the inputs and protocol constants. The full fixture comparison also checks
 all committed logs and normalized post-state.
 
+## Ordinary ETH transfer overflow
+
+These fixtures use synthetic near-maximum `uint256` balances to exercise an
+execution boundary outside the chain's reachable supply. The pinned baseline
+halts with `overflow_payment` on all three forks, uses all 30000 gas, and
+increments the sender nonce. The receiver keeps its starting balance, the
+sender's balance reflects both gas and value debits, and the beneficiary
+receives the gas fee.
+
+In `revm-context` 15.0.0, `transfer_loaded` debits the sender before
+checking the receiver's balance and records the transfer only after a
+successful credit. The unjournaled debit survives when `make_call_frame`
+in `revm-handler` 17.0.0 reverts its checkpoint on overflow. The `0xfd`
+native transfer precompile checks for receiver overflow before debiting
+the sender.
+
 ## Inherited rules covered at TsukiV2
 
 | Rule | Earlier fixtures | TsukiV2 fixtures |
 | --- | --- | --- |
 | RIPEMD-160 | Galileo disabled, Tsuki enabled | Exact and one-short gas for 0/1/32 bytes, 33-byte rejection |
 | Native transfer | Galileo absent, Tsuki active | All 18 Tsuki cases, including exact and excess gas, caller restrictions, balance checks, returndata and rollback |
+| Ordinary ETH transfer | All five balance boundaries at Galileo and Tsuki | The same five boundaries, including the overflow halt and its balance effects |
 | L1 fee width | Galileo u64, Tsuki u96 | One below, at and one above the u96 clamp, plus fee above u64 |
 | Transaction gas cap | Galileo accepts cap plus one, Tsuki rejects it | Cap minus one, exact cap and cap plus one |
 | Other precompiles | Feynman pairing limit, Galileo MODEXP and P256VERIFY, Tsuki BLAKE2F rejection | Five-pair and malformed pairing inputs, MODEXP expansion and limit, updated P256VERIFY price and invalid signature, BLAKE2F rejection |

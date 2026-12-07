@@ -271,6 +271,70 @@ class GoldenProperties(unittest.TestCase):
                         "spent": spent, "used": spent,
                     })
 
+    def test_eth_transfer_u256_balance_boundaries(self):
+        maximum = 2**256 - 1
+        scenarios = (
+            ("receiver-max-minus-one", maximum - 8, 7),
+            ("receiver-max", maximum - 7, 7),
+            ("receiver-overflow-by-one", maximum - 6, 7),
+            ("zero-value-to-max", maximum, 0),
+            ("self-transfer-at-max", maximum, 40000),
+        )
+        for fork, slug in (("galileo", "galileo"), ("tsuki", "tsuki"), ("tsukiV2", "tsuki-v2")):
+            for scenario, receiver_balance, value in scenarios:
+                with self.subTest(fork=fork, scenario=scenario):
+                    case = self.cases[f"eth-transfer.{scenario}-{slug}"]
+                    request = case["request"]
+                    self.assertEqual((request["fork"], request["kind"]), (fork, "transaction"))
+                    data = request["input"]
+                    tx, block, pre = data["tx"], data["block"], data["pre_state"]
+                    sender, receiver, beneficiary = tx["caller"], tx["to"], block["beneficiary"]
+                    self_transfer = sender == receiver
+                    self.assertEqual(self_transfer, scenario == "self-transfer-at-max")
+                    self.assertNotIn(beneficiary, (sender, receiver))
+                    self.assertEqual(set(pre), {sender, receiver, beneficiary})
+                    for address, account in pre.items():
+                        self.assertGreater(int(address, 16), 0xffff)
+                        self.assertEqual((account["nonce"], account["code"], account["storage"]),
+                                         (0, "0x", {}))
+                    self.assertEqual(int(pre[sender]["balance"]), maximum if self_transfer else 100000)
+                    self.assertEqual(int(pre[receiver]["balance"]), receiver_balance)
+                    self.assertEqual(int(pre[beneficiary]["balance"]), 3)
+                    self.assertEqual(int(tx["value"]), value)
+                    self.assertEqual((data["chain_id"], tx["chain_id"], tx["nonce"]), (42, 42, 0))
+                    self.assertEqual((tx["type"], tx["gas_limit"], tx["gas_price"], block["base_fee"]),
+                                     ("legacy", 30000, "1", 0))
+                    self.assertEqual((tx["data"], tx["rlp"], tx["compressed_size"]), ("0x", "0x", 0))
+
+                    received = int(pre[receiver]["balance"]) + int(tx["value"])
+                    overflow = not self_transfer and received > maximum
+                    intrinsic = 21000
+                    used = tx["gas_limit"] if overflow else intrinsic
+                    fee = used * int(tx["gas_price"])
+                    state = deepcopy(pre)
+                    sender_balance = int(pre[sender]["balance"]) - fee
+                    if not self_transfer:
+                        # The pinned journal debits value before checking the receiver's balance.
+                        sender_balance -= value
+                        if not overflow:
+                            state[receiver]["balance"] = str(received)
+                    state[sender]["balance"] = str(sender_balance)
+                    state[sender]["nonce"] += 1
+                    state[beneficiary]["balance"] = str(int(pre[beneficiary]["balance"]) + fee)
+                    self.assertEqual(case["expected"], {
+                        "status": "halt" if overflow else "success",
+                        "reason": "overflow_payment" if overflow else None,
+                        "error_data": None,
+                        "gas": {
+                            "floor": intrinsic, "intrinsic": intrinsic, "refund": 0,
+                            "spent": used, "used": used,
+                        },
+                        "output": None if overflow else "0x",
+                        "created_address": None,
+                        "logs": [],
+                        "state": state,
+                    })
+
     def test_fee_upfront_balance_and_beneficiary(self):
         for name in ("tsuki-boundary-accepted", "tsuki-v2-boundary-rejected",
                      "tsuki-v2-combined-exact", "tsuki-v2-one-short",

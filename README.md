@@ -1,6 +1,6 @@
 # DogeOS execution specs
 
-This repository contains 197 versioned JSON fixtures for DogeOS EVM behavior.
+This repository contains 212 versioned JSON fixtures for DogeOS EVM behavior.
 Use them to compare an upgraded EVM with the behavior of the public
 [dogeos-revm tsuki-v0.13 baseline](https://github.com/DogeOS69/dogeos-revm/tree/516ff663b2fb2503dba8ef6b0d667f16334ac05a).
 The fixture manifest pins the baseline revision, both Cargo lockfile digests and
@@ -49,8 +49,9 @@ TsukiV2. Full block state-transition validation, fork scheduling, signed
 transaction decoding and signature recovery, and compression implementation
 are outside its scope. The Reth-level one-time NativeDogeToken predeploy,
 witness generation and verification, txpool behavior and data availability
-are also outside its scope. Transfer fixtures seed minimal EVM bytecode at the
-authorized NativeDogeToken address.
+are also outside its scope. Native transfer fixtures seed minimal EVM bytecode
+at the authorized NativeDogeToken address. Ordinary ETH transfer fixtures use
+synthetic balances near the `uint256` limit.
 
 ## License and attribution
 

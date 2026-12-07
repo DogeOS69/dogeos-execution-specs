@@ -2,7 +2,7 @@
 
 The 67 additions to the original 130 fixtures were recorded with the adapter
 pinned to `dogeos-revm` `516ff663b2fb2503dba8ef6b0d667f16334ac05a`.
-Run `make verify` to check all 197 cases and the regressions below.
+Run `make verify` to check the full fixture suite and the regressions below.
 
 | Review finding | Regression check |
 | --- | --- |

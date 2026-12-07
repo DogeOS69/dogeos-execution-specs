@@ -15,6 +15,11 @@
       "cases": 3
     },
     {
+      "path": "cases/eth-transfer.json",
+      "sha256": "f3a08aa77e62f8c41e883ca34539b05d701653d4c819dbc806f9419eb748162d",
+      "cases": 15
+    },
+    {
       "path": "cases/fee-transactions.json",
       "sha256": "e37fd1533ebe587f1e2957deda90102b4498dee08154f9a4ed5768ce58be0d24",
       "cases": 9
