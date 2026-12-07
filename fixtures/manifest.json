@@ -1,0 +1,68 @@
+{
+  "format": "dogeos-execution-fixtures",
+  "version": 1,
+  "baseline": {
+    "repository": "https://github.com/DogeOS69/dogeos-revm",
+    "tag": "tsuki-v0.13",
+    "commit": "516ff663b2fb2503dba8ef6b0d667f16334ac05a",
+    "upstream_lock_sha256": "f6e8bb887b4c87a50fd93323f7147d570ba7d63ac6f1ddb15732d40de6bbd675",
+    "adapter_lock_sha256": "69cc537a36311989804e910fcb828dc64f9e91e36d517ffee1e53ea3697a18a9"
+  },
+  "files": [
+    {
+      "path": "cases/calldata-floor.json",
+      "sha256": "033a320aed0e7eefb475586d57774eb3c1190e382f438d77781cf88291c1360e",
+      "cases": 3
+    },
+    {
+      "path": "cases/fee-transactions.json",
+      "sha256": "bd545710b998d943a868a8eb254fce086661c1a91849ae2e3247e4f68806feae",
+      "cases": 5
+    },
+    {
+      "path": "cases/gas-cap.json",
+      "sha256": "903ac6b9bffb1f836e189bbd20f891d8bfe749821d868588a03e29163a1ae70b",
+      "cases": 6
+    },
+    {
+      "path": "cases/l1-fee.json",
+      "sha256": "617cd4d568a5348c2aa71913258a2064ef719380c4e908463fdd5837ef431902",
+      "cases": 18
+    },
+    {
+      "path": "cases/l1-message.json",
+      "sha256": "56b355c52e73a65902b6a211f4ce3eda00096be5fb6a39d26a9b1998a1f8f8e7",
+      "cases": 7
+    },
+    {
+      "path": "cases/opcodes.json",
+      "sha256": "ae6c266dd9fde0833e66ecf26aa9c64faa84a1f8809e3e40b71ac83b3fb19a39",
+      "cases": 29
+    },
+    {
+      "path": "cases/precompiles.json",
+      "sha256": "5976e380b7962fe4371b581b5ea6a790e0f012857b3d3a57205bc3be22a6510f",
+      "cases": 30
+    },
+    {
+      "path": "cases/sequences.json",
+      "sha256": "d5e9cfb8d7aa5743d13d85846a1310991b9a4fa7eba6254efbd702d8437dcb94",
+      "cases": 2
+    },
+    {
+      "path": "cases/set-code.json",
+      "sha256": "36f71a1cfc672be69e049689909d4efe0d7bff1bd2a7e513598a18a47bbac5a6",
+      "cases": 7
+    },
+    {
+      "path": "cases/state.json",
+      "sha256": "cde61ef48c70c3e4614039a6fc435de8f88c810f49581b9db7c35a90100d8b21",
+      "cases": 9
+    },
+    {
+      "path": "cases/transfer.json",
+      "sha256": "4bd863f015e4035fe3cd01a9e2eaee57f9c4c7a465c137bbb508ec1c4d4af53a",
+      "cases": 14
+    }
+  ]
+}

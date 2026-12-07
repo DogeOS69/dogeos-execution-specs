@@ -1,0 +1,39 @@
+name: Execution specs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.96.1
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rust formatting
+        run: make fmt
+      - name: Rust lint
+        run: make clippy
+      - name: Locked Rust build
+        run: make build
+      - name: Locked Rust tests
+        run: cargo test --locked
+      - name: Python runner and independent fixture assertions
+        run: python3 -m unittest discover -s tests
+      - name: Golden fixture execution
+        run: python3 -m spec.runner check
+      - name: External adapter entry point
+        run: python3 -m spec.runner check --adapter ./target/debug/dogeos-reference

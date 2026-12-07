@@ -1,0 +1,19 @@
+[package]
+name = "dogeos-execution-specs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MIT OR Apache-2.0"
+description = "Reference adapter for the DogeOS EVM execution fixture protocol"
+
+[[bin]]
+name = "dogeos-reference"
+path = "src/main.rs"
+
+[dependencies]
+revm-scroll = { git = "https://github.com/DogeOS69/dogeos-revm.git", rev = "516ff663b2fb2503dba8ef6b0d667f16334ac05a" }
+revm = { version = "=36.0.0", default-features = false }
+# Keep the adapter and reference implementation on the same alloy-evm release.
+alloy-evm = { version = "=0.30.0", default-features = false }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

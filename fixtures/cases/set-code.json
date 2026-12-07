@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "set-code.darwin-inactive",
+      "request": {
+        "version": 1,
+        "fork": "darwin",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "set_code_not_supported",
+        "state": {},
+        "status": "error"
+      }
+    },
+    {
+      "id": "set-code.euclid-delegated-execution",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000b006": {
+              "balance": "0",
+              "nonce": 0,
+              "code": "0x602a5f55602a5f5260205ff3",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b005",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 0,
+          "intrinsic": 46000,
+          "refund": 0,
+          "spent": 68121,
+          "used": 68121
+        },
+        "logs": [],
+        "output": "0x000000000000000000000000000000000000000000000000000000000000002a",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000b005": {
+            "balance": "0",
+            "code": "0xef0100000000000000000000000000000000000000b006",
+            "nonce": 1,
+            "storage": {
+              "0x0000000000000000000000000000000000000000000000000000000000000000": "42"
+            }
+          },
+          "0x000000000000000000000000000000000000b006": {
+            "balance": "0",
+            "code": "0x602a5f55602a5f5260205ff3",
+            "nonce": 0,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "set-code.euclid-empty-authorizations",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {},
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "empty_authorizations",
+        "state": {},
+        "status": "error"
+      }
+    },
+    {
+      "id": "set-code.euclid-existing-authority-refund",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000b005": {
+              "balance": "1",
+              "nonce": 0,
+              "code": "0x",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 0,
+          "intrinsic": 65200,
+          "refund": 12500,
+          "spent": 65200,
+          "used": 52700
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000b005": {
+            "balance": "1",
+            "code": "0xef0100000000000000000000000000000000000000b006",
+            "nonce": 1,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "set-code.euclid-intrinsic-short",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 45999,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": {
+          "gas_limit": 45999,
+          "intrinsic": 46000
+        },
+        "gas": null,
+        "logs": [],
+        "output": null,
+        "reason": "intrinsic_gas_limit",
+        "state": {},
+        "status": "error"
+      }
+    },
+    {
+      "id": "set-code.euclid-new-authority",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {},
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 46000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 0,
+          "intrinsic": 46000,
+          "refund": 0,
+          "spent": 46000,
+          "used": 46000
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000b005": {
+            "balance": "0",
+            "code": "0xef0100000000000000000000000000000000000000b006",
+            "nonce": 1,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    },
+    {
+      "id": "set-code.euclid-stale-authorization-skipped",
+      "request": {
+        "version": 1,
+        "fork": "euclid",
+        "kind": "transaction",
+        "input": {
+          "chain_id": 42,
+          "block": {
+            "number": 8192,
+            "timestamp": 1234,
+            "gas_limit": 30000000,
+            "base_fee": 0,
+            "beneficiary": "0x000000000000000000000000000000000000b002",
+            "difficulty": "0",
+            "prevrandao": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "pre_state": {
+            "0x000000000000000000000000000000000000b005": {
+              "balance": "1",
+              "nonce": 1,
+              "code": "0x",
+              "storage": {}
+            }
+          },
+          "tx": {
+            "type": "set_code",
+            "caller": "0x000000000000000000000000000000000000dead",
+            "to": "0x000000000000000000000000000000000000b001",
+            "nonce": 0,
+            "chain_id": 42,
+            "gas_limit": 100000,
+            "gas_price": "0",
+            "priority_fee": "0",
+            "value": "0",
+            "data": "0x",
+            "access_list": [],
+            "authorizations": [
+              {
+                "chain_id": "42",
+                "delegate": "0x000000000000000000000000000000000000b006",
+                "nonce": 0,
+                "authority": "0x000000000000000000000000000000000000b005"
+              }
+            ],
+            "rlp": "0x",
+            "compression_ratio": "1000000000",
+            "compressed_size": 0
+          }
+        }
+      },
+      "expected": {
+        "created_address": null,
+        "error_data": null,
+        "gas": {
+          "floor": 0,
+          "intrinsic": 46000,
+          "refund": 0,
+          "spent": 46000,
+          "used": 46000
+        },
+        "logs": [],
+        "output": "0x",
+        "reason": null,
+        "state": {
+          "0x000000000000000000000000000000000000b005": {
+            "balance": "1",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          },
+          "0x000000000000000000000000000000000000dead": {
+            "balance": "0",
+            "code": "0x",
+            "nonce": 1,
+            "storage": {}
+          }
+        },
+        "status": "success"
+      }
+    }
+  ]
+}
